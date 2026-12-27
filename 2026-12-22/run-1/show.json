@@ -1,0 +1,135 @@
+{
+ "show": "2026-12-22/run-1",
+ "startedAt": 1797983110183,
+ "updatedAt": 1797995707364,
+ "live": false,
+ "season": "Season 1: Midway of Malice",
+ "desires": [
+  {
+   "n": "1",
+   "label": "Add the abandoned carnival midway",
+   "state": "shipped",
+   "page": "t/1.html"
+  },
+  {
+   "n": "2",
+   "label": "Add the stranded carnival mechanic",
+   "state": "dropped",
+   "page": "t/2.html"
+  },
+  {
+   "n": "3",
+   "label": "Add scavengable machine parts",
+   "state": "dropped",
+   "page": "t/3.html"
+  },
+  {
+   "n": "4",
+   "label": "Fixes (1)",
+   "state": "dropped",
+   "page": "t/4.html"
+  },
+  {
+   "n": "5",
+   "label": "Fixes (1)",
+   "state": "dropped",
+   "page": "t/5.html"
+  },
+  {
+   "n": "6",
+   "label": "Fixes (2)",
+   "state": "dropped",
+   "page": "t/6.html"
+  },
+  {
+   "n": "7",
+   "label": "Fixes (2)",
+   "state": "dropped",
+   "page": "t/7.html"
+  },
+  {
+   "n": "8",
+   "label": "Fixes (3)",
+   "state": "dropped",
+   "page": "t/8.html"
+  },
+  {
+   "n": "9",
+   "label": "Fixes (3)",
+   "state": "dropped",
+   "page": "t/9.html"
+  },
+  {
+   "n": "10",
+   "label": "Fixes (5)",
+   "state": "dropped",
+   "page": "t/10.html"
+  },
+  {
+   "n": "11",
+   "label": "Fixes (5)",
+   "state": "dropped",
+   "page": "t/11.html"
+  },
+  {
+   "n": "12",
+   "label": "Fixes (6)",
+   "state": "dropped",
+   "page": "t/12.html"
+  },
+  {
+   "n": "13",
+   "label": "Fixes (7)",
+   "state": "dropped",
+   "page": "t/13.html"
+  },
+  {
+   "n": "14",
+   "label": "Fixes (7)",
+   "state": "dropped",
+   "page": "t/14.html"
+  },
+  {
+   "n": "15",
+   "label": "Fixes (8)",
+   "state": "dropped",
+   "page": "t/15.html"
+  },
+  {
+   "n": "16",
+   "label": "Fixes (9)",
+   "state": "dropped",
+   "page": "t/16.html"
+  },
+  {
+   "n": "17",
+   "label": "Fixes (10)",
+   "state": "dropped",
+   "page": "t/17.html"
+  },
+  {
+   "n": "18",
+   "label": "Fixes (11)",
+   "state": "dropped",
+   "page": "t/18.html"
+  },
+  {
+   "n": "19",
+   "label": "Fixes (12)",
+   "state": "dropped",
+   "page": "t/19.html"
+  },
+  {
+   "n": "20",
+   "label": "Fixes (13)",
+   "state": "dropped",
+   "page": "t/20.html"
+  },
+  {
+   "n": "21",
+   "label": "Fixes (14)",
+   "state": "dropped",
+   "page": "t/21.html"
+  }
+ ]
+}

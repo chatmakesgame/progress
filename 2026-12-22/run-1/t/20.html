@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>#20 Fixes (13) · Dec 22, 2026</title>
+<link rel="stylesheet" href="../../../style/tokens.css"><link rel="stylesheet" href="../../../style/components.css"><link rel="stylesheet" href="../../../progress.css">
+</head><body class="cmg site">
+<nav class="site__nav"><a class="cmg-wordmark site__mark" href="../../../index.html"><span class="cmg-wordmark__prompt">&gt;</span>chat_makes_game</a>
+<a href="../../../index.html">All shows</a><a href="../index.html">Dec 22, 2026</a><a href="../ships.html">Ships</a><a href="../tickets.html">Tickets</a></nav>
+<main class="site__main">
+<h1 class="cmg-h2"><span class="site__code">#20</span> Fixes (13) <span class="cmg-badge cmg-badge--danger">dropped</span></h1>
+<p class="cmg-lead">taken 2026-12-23 02:59 UTC · 1 edit · 0 hot reloads · dropped 2026-12-23 03:06 UTC</p>
+
+<section class="cmg-panel site__panel"><h2 class="cmg-h3">What chat asked for</h2><p class="cmg-muted">No details added yet.</p></section>
+<section class="cmg-panel site__panel"><h2 class="cmg-h3">The plan</h2><p>Fix what chat reported, most backed first: &#34;Add the stranded carnival mechanic failed the ship check: the host exited with code 1&#34;, &#34;The fixes failed the ship check: the host exited with code 1&#34;, &#34;The fixes failed the ship check: the host exited with code 1&#34;, &#34;The fixes failed the ship check: the host exited with code 1&#34;. Each fix is small and keeps the game playable.</p></section>
+<section class="cmg-panel site__panel"><h2 class="cmg-h3">What happened</h2>
+<ol class="site__timeline"><li><time class="cmg-muted">2026-12-23 02:59 UTC</time> <span class="cmg-badge cmg-badge--muted">task</span> started</li>
+<li><time class="cmg-muted">2026-12-23 02:59 UTC</time> <span class="cmg-badge cmg-badge--danger">gate</span> Gate failed: the host exited with code 1 <span class="cmg-muted">commit 24bde90d04934252b38d90f769a8e60201e3e08b</span></li>
+<li><time class="cmg-muted">2026-12-23 03:01 UTC</time> <span class="cmg-badge cmg-badge--muted">task</span> passed</li>
+<li><time class="cmg-muted">2026-12-23 03:01 UTC</time> <span class="cmg-badge cmg-badge--muted">task</span> started</li>
+<li><time class="cmg-muted">2026-12-23 03:02 UTC</time> <span class="cmg-badge cmg-badge--muted">task</span> passed</li>
+<li><time class="cmg-muted">2026-12-23 03:02 UTC</time> <span class="cmg-badge cmg-badge--muted">task</span> started</li>
+<li><time class="cmg-muted">2026-12-23 03:04 UTC</time> <span class="cmg-badge cmg-badge--muted">task</span> passed</li>
+<li><time class="cmg-muted">2026-12-23 03:04 UTC</time> <span class="cmg-badge cmg-badge--muted">task</span> started</li>
+<li><time class="cmg-muted">2026-12-23 03:06 UTC</time> <span class="cmg-badge cmg-badge--progress">edit</span> <b>Fixes (13): 7 lines added</b> <span class="cmg-muted">plugins/scenes/cmg_game/tools/build-mac.sh</span>
+<details class="site__diff" open><summary>Full diff (11 lines)</summary><pre class="cmg-code"><span class="cmg-code__ctx">--- /dev/null</span><span class="cmg-code__ctx">+++ b/plugins/scenes/cmg_game/tools/build-mac.sh</span><span class="cmg-code__ctx">@@ -0,0 +1,7 @@</span><span class="cmg-code__add">+#!/usr/bin/env bash</span><span class="cmg-code__add">+set -euo pipefail</span><span class="cmg-code__add">+</span><span class="cmg-code__add">+# The game scene loads anim, which in turn loads physics. Build their</span><span class="cmg-code__add">+# libraries alongside cmg_game so a fresh host can load all three.</span><span class="cmg-code__add">+cd &#34;$(dirname &#34;$0&#34;)/../../../..&#34;</span><span class="cmg-code__add">+exec bash scripts/mac/build.sh cmg_game physics anim</span><span class="cmg-code__ctx"> </span></pre></details></li>
+<li><time class="cmg-muted">2026-12-23 03:06 UTC</time> <span class="cmg-badge cmg-badge--ok">done</span> The builder: Added a [Mac build script](plugins/scenes/cmg_game/tools/build-mac.sh) that builds the game with its animation and physics dependencies. The build succeeded, and `cmg_game` hot-reloaded as v109 with no panics. **Ship failure remains unconfirmed.** The automated ship check does n…</li>
+<li><time class="cmg-muted">2026-12-23 03:06 UTC</time> <span class="cmg-badge cmg-badge--muted">task</span> passed</li>
+<li><time class="cmg-muted">2026-12-23 03:06 UTC</time> <span class="cmg-badge cmg-badge--danger">dropped</span> Dropped: nothing passed the gate: the good build stayed up</li></ol></section>
+<p>Also built as <a href="4.html">#4</a>, <a href="5.html">#5</a>, <a href="6.html">#6</a>, <a href="7.html">#7</a>, <a href="8.html">#8</a>, <a href="9.html">#9</a>, <a href="10.html">#10</a>, <a href="11.html">#11</a>, <a href="12.html">#12</a>, <a href="13.html">#13</a>, <a href="14.html">#14</a>, <a href="15.html">#15</a>, <a href="16.html">#16</a>, <a href="17.html">#17</a>, <a href="18.html">#18</a>, <a href="19.html">#19</a>, <a href="21.html">#21</a>.</p>
+</main>
+<footer class="site__foot cmg-muted">Read-only progress of a game built live by AI agents from Twitch chat's ideas · chatmakesgame.github.io/progress. Generated from the stream's event log; chatters are not named.</footer>
+</body></html>

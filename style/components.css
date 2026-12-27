@@ -1,0 +1,185 @@
+/*
+ * The channel's components, defined once. Every surface links style/tokens.css
+ * then this file, and builds its screens from these classes; its own CSS holds
+ * layout only (position, size, which component goes where).
+ * Values come only from tokens.css (--cmg-*). Sizes are for a 1920x1080 canvas.
+ */
+
+/* ---- Base ---------------------------------------------------------------- */
+.cmg {
+  font-family: var(--cmg-font-body);
+  font-size: var(--cmg-size-body);
+  line-height: var(--cmg-leading-body);
+  color: var(--cmg-color-text);
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+.cmg-muted { color: var(--cmg-color-muted); }
+.cmg-chat { color: var(--cmg-color-chat); }
+.cmg-small { font-size: var(--cmg-size-min); }
+.cmg-clip { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+
+/* Headings: VT323, never below size.h3. Glow follows the look. */
+.cmg-h1, .cmg-h2, .cmg-h3 {
+  font-family: var(--cmg-font-display); font-weight: 400; line-height: var(--cmg-leading-tight);
+  color: var(--cmg-color-accent); text-shadow: var(--cmg-look-heading-shadow);
+}
+.cmg-h1 { font-size: var(--cmg-size-h1); }
+.cmg-h2 { font-size: var(--cmg-size-h2); }
+.cmg-h3 { font-size: var(--cmg-size-h3); }
+.cmg-lead { font-size: var(--cmg-size-lead); line-height: var(--cmg-leading-snug); }
+
+/* ---- Full-screen background: phosphor glow, scanlines and vignette behind everything ---- */
+.cmg-bg { position: relative; isolation: isolate; background: var(--cmg-effect-bg-glow); }
+.cmg-bg::before, .cmg-bg::after { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: -1; }
+.cmg-bg::before { background: var(--cmg-effect-scanlines); }
+.cmg-bg::after { background: var(--cmg-effect-vignette); }
+
+/* ---- Panel / frame --------------------------------------------------------- */
+.cmg-panel {
+  position: relative; isolation: isolate; overflow: hidden;
+  display: flex; flex-direction: column; gap: var(--cmg-space-3);
+  padding: var(--cmg-space-4);
+  background: var(--cmg-color-surface);
+  border: var(--cmg-look-panel-border); border-radius: var(--cmg-radius-none);
+  box-shadow: var(--cmg-look-panel-shadow);
+}
+/* Panel glass texture: drawn under the content (z-index -1), never over text. */
+.cmg-panel::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: var(--cmg-look-panel-texture); }
+/* Inset: a card inside a panel, or a quiet block. */
+.cmg-panel--inset { background: var(--cmg-color-surface-raised); border: var(--cmg-border-hair) solid var(--cmg-color-line); box-shadow: none; }
+.cmg-panel--inset::before { display: none; }
+
+/* ---- Header / label: the panel's title bar ------------------------------- */
+.cmg-head {
+  display: flex; align-items: baseline; justify-content: space-between; gap: var(--cmg-space-3);
+  margin: var(--cmg-look-head-margin); padding: var(--cmg-look-head-pad);
+  background: var(--cmg-look-head-bg); color: var(--cmg-look-head-fg);
+  border-bottom: var(--cmg-look-head-rule);
+  font-family: var(--cmg-look-head-font); font-size: var(--cmg-look-head-size); font-weight: var(--cmg-look-head-weight);
+  line-height: 1.1; flex: none;
+}
+.cmg-head__title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cmg-head__title::before { content: "> "; }
+.cmg-head__aside { font-family: var(--cmg-font-body); font-size: var(--cmg-size-min); font-weight: 400; white-space: nowrap; }
+/* Label: a small field name inside a panel (not a title). */
+.cmg-label { font-size: var(--cmg-size-min); color: var(--cmg-color-muted); }
+
+/* ---- Badge: [state] in log brackets ------------------------------------- */
+.cmg-badge {
+  --badge: var(--cmg-color-accent);
+  display: inline-block; white-space: nowrap; color: var(--badge);
+  font-family: var(--cmg-font-body); font-size: var(--cmg-size-min); font-weight: var(--cmg-weight-bold); line-height: 1.2;
+}
+.cmg-badge::before { content: "["; } .cmg-badge::after { content: "]"; }
+.cmg-badge--ok { --badge: var(--cmg-color-success); }
+.cmg-badge--progress { --badge: var(--cmg-color-progress); }
+.cmg-badge--warn { --badge: var(--cmg-color-warn); }
+.cmg-badge--danger { --badge: var(--cmg-color-danger); }
+.cmg-badge--chat { --badge: var(--cmg-color-chat); }
+.cmg-badge--muted { --badge: var(--cmg-color-muted); }
+/* Solid: inverse video, for the one thing that must pop (a phase, a notice). */
+.cmg-badge--solid { background: var(--badge); color: var(--cmg-color-on-accent); padding: 0 var(--cmg-space-2); }
+.cmg-badge--solid::before, .cmg-badge--solid::after { content: none; }
+
+/* Status dot: a square pixel, not a circle. */
+.cmg-dot { --dot: var(--cmg-color-muted); display: inline-block; width: 12px; height: 12px; background: var(--dot); margin-right: var(--cmg-space-2); vertical-align: 1px; }
+.cmg-dot--ok { --dot: var(--cmg-color-success); }
+.cmg-dot--danger { --dot: var(--cmg-color-danger); }
+.cmg-dot--run { --dot: var(--cmg-color-progress); animation: cmg-blink var(--cmg-motion-blink) steps(1) infinite; }
+
+/* ---- Progress bar / meter ------------------------------------------------- */
+.cmg-meter { --meter: var(--cmg-color-accent); height: var(--cmg-look-meter-height); background: var(--cmg-color-meter-track); overflow: hidden; }
+.cmg-meter > i {
+  display: block; height: 100%;
+  background: repeating-linear-gradient(90deg, var(--meter) 0 var(--cmg-look-meter-seg),
+    transparent var(--cmg-look-meter-seg) calc(var(--cmg-look-meter-seg) + var(--cmg-look-meter-gap)));
+  transition: width var(--cmg-motion-base) var(--cmg-motion-ease-out);
+}
+.cmg-meter--progress { --meter: var(--cmg-color-progress); }
+.cmg-meter--chat { --meter: var(--cmg-color-chat); }
+.cmg-meter--muted { --meter: var(--cmg-color-muted); }
+
+/* ---- Ranked list row ----------------------------------------------------- */
+.cmg-rank { list-style: none; display: flex; flex-direction: column; gap: var(--cmg-space-3); margin: 0; padding: 0; }
+.cmg-rank__row { display: grid; grid-template-columns: 36px 1fr auto; column-gap: var(--cmg-space-3); row-gap: var(--cmg-space-1); align-items: baseline; }
+.cmg-rank__n { font-family: var(--cmg-font-display); font-size: var(--cmg-size-h3); line-height: 0.8; color: var(--cmg-color-muted); text-align: right; }
+.cmg-rank__name { font-size: var(--cmg-size-body); font-weight: var(--cmg-weight-bold); }
+.cmg-rank__count { font-size: var(--cmg-size-min); color: var(--cmg-color-chat); }
+.cmg-rank__row > .cmg-meter, .cmg-rank__quote, .cmg-rank__tag { grid-column: 2 / 4; }
+.cmg-rank__quote { font-size: var(--cmg-size-min); color: var(--cmg-color-muted); }
+.cmg-rank__row.is-in .cmg-rank__n { color: var(--cmg-color-progress); }
+.cmg-rank__row.is-in .cmg-meter { --meter: var(--cmg-color-progress); }
+.cmg-rank__row.is-first .cmg-rank__n { color: var(--cmg-color-accent); text-shadow: var(--cmg-look-heading-shadow); }
+
+/* ---- Code / diff block and log lines -------------------------------------- */
+.cmg-code {
+  font-family: var(--cmg-font-body); font-size: var(--cmg-size-min); line-height: 1.25;
+  background: var(--cmg-color-surface-raised); border-left: var(--cmg-border-frame) solid var(--cmg-color-line);
+  padding: var(--cmg-space-1) var(--cmg-space-3); white-space: pre; overflow: hidden;
+}
+.cmg-code > span { display: block; }
+.cmg-code__add { color: var(--cmg-color-success); background: var(--cmg-color-diff-add-bg); }
+.cmg-code__del { color: var(--cmg-color-danger); background: var(--cmg-color-diff-del-bg); }
+.cmg-code__ctx { color: var(--cmg-color-muted); }
+.cmg-log { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--cmg-space-2); }
+.cmg-log__row { display: flex; flex-direction: column; gap: var(--cmg-space-1); font-size: var(--cmg-size-min); }
+.cmg-log__line { display: flex; gap: var(--cmg-space-3); align-items: baseline; min-width: 0; }
+.cmg-log__line > .cmg-badge { flex: none; width: 9ch; }
+.cmg-log__row > .cmg-code { margin-left: calc(9ch + var(--cmg-space-3)); }
+
+/* ---- Host speech bubble --------------------------------------------------- */
+.cmg-speech { display: flex; gap: var(--cmg-space-3); align-items: flex-end; min-height: 0; }
+.cmg-speech__avatar { flex: none; width: 72px; height: auto; image-rendering: pixelated; }
+.cmg-speech__bubble {
+  position: relative; flex: 1; min-width: 0;
+  display: flex; flex-direction: column; gap: var(--cmg-space-1);
+  background: var(--cmg-color-surface-raised); border: var(--cmg-border-frame) solid var(--cmg-color-host);
+  padding: var(--cmg-space-2) var(--cmg-space-3);
+}
+/* Tail: a pixel step pointing at the avatar. */
+.cmg-speech__bubble::before {
+  content: ""; position: absolute; left: -12px; bottom: 10px; width: 10px; height: 10px;
+  background: var(--cmg-color-host); box-shadow: -6px 6px 0 0 var(--cmg-color-host);
+}
+.cmg-speech__who { font-family: var(--cmg-font-display); font-size: var(--cmg-size-h3); line-height: 0.9; color: var(--cmg-color-host); }
+.cmg-speech__line { font-size: var(--cmg-size-body); line-height: var(--cmg-leading-snug); }
+
+/* ---- Ticker: one strip of news; scrolls only when it does not fit ------- */
+.cmg-ticker {
+  display: flex; align-items: center; gap: var(--cmg-space-3); overflow: hidden; white-space: nowrap;
+  background: var(--cmg-color-surface); border-top: var(--cmg-border-frame) solid var(--cmg-color-line); border-bottom: var(--cmg-border-frame) solid var(--cmg-color-line);
+  padding: var(--cmg-space-2) var(--cmg-space-3); font-size: var(--cmg-size-body);
+}
+.cmg-ticker__track { display: inline-block; }
+.cmg-ticker--scroll .cmg-ticker__track { animation: cmg-ticker 18s linear infinite; }
+
+/* ---- Timer ----------------------------------------------------------------- */
+.cmg-timer {
+  font-family: var(--cmg-look-timer-font); font-size: var(--cmg-look-timer-size); font-weight: var(--cmg-weight-bold);
+  line-height: 0.9; color: var(--cmg-color-accent); text-shadow: var(--cmg-look-timer-shadow); font-variant-numeric: tabular-nums; white-space: nowrap; flex: none;
+}
+
+/* ---- Wordmark, display text and the mascot --------------------------------- */
+.cmg-wordmark { font-family: var(--cmg-font-display); color: var(--cmg-color-accent); line-height: 0.9; white-space: nowrap; text-shadow: var(--cmg-effect-glitch-text); }
+.cmg-wordmark__prompt { color: var(--cmg-color-text); }
+.cmg-cursor { display: inline-block; width: 0.45em; height: 0.78em; background: currentColor; vertical-align: -0.04em; margin-left: 0.06em;
+  animation: cmg-blink var(--cmg-motion-blink) steps(1) infinite; }
+.cmg-display { font-family: var(--cmg-font-display); font-size: var(--cmg-size-display); line-height: 0.85; color: var(--cmg-color-accent); text-shadow: var(--cmg-effect-glitch-text); }
+.cmg-kludge { display: block; height: auto; }
+
+/* Step: one item of a real sequence (how to take part). */
+.cmg-step { display: flex; gap: var(--cmg-space-3); align-items: baseline; }
+.cmg-step__n { font-family: var(--cmg-font-display); font-size: var(--cmg-size-h2); line-height: 0.8; color: var(--cmg-color-accent); flex: none; }
+.cmg-step__text { font-size: var(--cmg-size-body); line-height: var(--cmg-leading-snug); }
+
+/* Poll option key: the number chat types. */
+.cmg-key { font-family: var(--cmg-font-display); font-size: var(--cmg-size-h3); line-height: 0.8; color: var(--cmg-color-on-accent); background: var(--cmg-color-chat);
+  min-width: 1.2em; text-align: center; padding: 2px var(--cmg-space-1) 0; }
+
+/* ---- Motion ----------------------------------------------------------------- */
+@keyframes cmg-blink { 50% { opacity: 0; } }
+@keyframes cmg-ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  .cmg *, .cmg *::before, .cmg *::after { animation: none !important; transition: none !important; }
+}

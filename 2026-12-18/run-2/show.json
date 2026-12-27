@@ -1,0 +1,39 @@
+{
+ "show": "2026-12-18/run-2",
+ "startedAt": 1797627482934,
+ "updatedAt": 1797632394844,
+ "live": false,
+ "season": "Season 1: Shell Bay Showdown",
+ "desires": [
+  {
+   "n": "1",
+   "label": "Add a fishing game",
+   "state": "dropped",
+   "page": "t/1.html"
+  },
+  {
+   "n": "2",
+   "label": "Rentable boat slips at home marina",
+   "state": "dropped",
+   "page": "t/2.html"
+  },
+  {
+   "n": "3",
+   "label": "Kraken eats players beyond map boundaries",
+   "state": "dropped",
+   "page": "t/3.html"
+  },
+  {
+   "n": "4",
+   "label": "Add day-night and weather cycles",
+   "state": "dropped",
+   "page": "t/4.html"
+  },
+  {
+   "n": "5",
+   "label": "Add first-person perspective",
+   "state": "shipped",
+   "page": "t/5.html"
+  }
+ ]
+}

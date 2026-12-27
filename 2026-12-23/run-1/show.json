@@ -1,0 +1,51 @@
+{
+ "show": "2026-12-23/run-1",
+ "startedAt": 1798069507678,
+ "updatedAt": 1798074506091,
+ "live": false,
+ "season": "Season 1: Midway of Malice",
+ "desires": [
+  {
+   "n": "1",
+   "label": "Add scavenging and part collection + Add the rusted carousel trap",
+   "state": "dropped",
+   "page": "t/1.html"
+  },
+  {
+   "n": "2",
+   "label": "Add the wind-up carnival pursuers + Add an elevated third-person follow camera",
+   "state": "dropped",
+   "page": "t/2.html"
+  },
+  {
+   "n": "3",
+   "label": "Add ride rigging and trap activation + Add lively character animations",
+   "state": "shipped",
+   "page": "t/3.html"
+  },
+  {
+   "n": "4",
+   "label": "Add enemy combat and trap damage",
+   "state": "shipped",
+   "page": "t/4.html"
+  },
+  {
+   "n": "5",
+   "label": "Add the midnight-to-dawn survival loop + Add the runaway bumper car trap",
+   "state": "dropped",
+   "page": "t/5.html"
+  },
+  {
+   "n": "6",
+   "label": "Add hopping jack-in-the-box enemies",
+   "state": "dropped",
+   "page": "t/6.html"
+  },
+  {
+   "n": "7",
+   "label": "Add ride startup and attack animations",
+   "state": "shipped",
+   "page": "t/7.html"
+  }
+ ]
+}
